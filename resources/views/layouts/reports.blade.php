@@ -36,13 +36,13 @@
 
 
 
-        <
-            <section class="bg-white p-6 rounded shadow">
+
+        <section class="bg-white p-6 rounded shadow">
             <h2 class="text-xl font-semibold mb-4">Filter Reports</h2>
-            <form class="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <input type="date" class="border rounded p-2 w-full" placeholder="From Date">
-                <input type="date" class="border rounded p-2 w-full" placeholder="To Date">
-                <select class="border rounded p-2 w-full">
+            <form id="filter-form" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <input id="from" type="date" class="border rounded p-2 w-full" placeholder="From Date">
+                <input id="to" type="date" class="border rounded p-2 w-full" placeholder="To Date">
+                <select id="category" class="border rounded p-2 w-full">
                     <option>All Categories</option>
                     <option>Pain Relief</option>
                     <option>Antibiotics</option>
@@ -50,72 +50,63 @@
                 </select>
                 <button type="submit" class="bg-blue-600 text-white rounded px-4 py-2 hover:bg-blue-700">Apply</button>
             </form>
-            </section>
+        </section>
 
 
-            <section class="grid grid-cols-1 md:grid-cols-4 gap-6">
-                <div class="bg-white p-4 rounded shadow">
-                    <h3 class="text-sm text-gray-600">Total Stock</h3>
-                    <p class="text-2xl font-bold text-blue-600">560</p>
-                </div>
-                <div class="bg-white p-4 rounded shadow">
-                    <h3 class="text-sm text-gray-600">Low Stock</h3>
-                    <p class="text-2xl font-bold text-yellow-600">12</p>
-                </div>
-                <div class="bg-white p-4 rounded shadow">
-                    <h3 class="text-sm text-gray-600">Expired Items</h3>
-                    <p class="text-2xl font-bold text-red-600">5</p>
-                </div>
-                <div class="bg-white p-4 rounded shadow">
-                    <h3 class="text-sm text-gray-600">Stock Value (₵)</h3>
-                    <p class="text-2xl font-bold text-green-600">₵12,450</p>
-                </div>
-            </section>
+        <section class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="bg-white p-4 rounded shadow">
+                <h3 class="text-sm text-gray-600">Total Stock</h3>
+                <p id="card-total-medicines" class="text-2xl font-bold text-blue-600"></p>
+            </div>
+            <div class="bg-white p-4 rounded shadow">
+                <h3 class="text-sm text-gray-600">Low Stock</h3>
+                <p id="card-oos" class="text-2xl font-bold text-yellow-600"></p>
+            </div>
+            <div class="bg-white p-4 rounded shadow">
+                <h3 class="text-sm text-gray-600">Expired Items</h3>
+                <p id="card-expiring" class="text-2xl font-bold text-red-600"></p>
+            </div>
+            <div class="bg-white p-4 rounded shadow">
+                <h3 class="text-sm text-gray-600">Stock Value (₵)</h3>
+                <p id="card-stock-value" class="text-2xl font-bold text-green-600"></p>
+            </div>
+        </section>
 
 
-            <section class="bg-white p-6 rounded shadow">
-                <h2 class="text-xl font-semibold mb-4">Inventory Report</h2>
-                <table class="w-full border-collapse border border-gray-200">
-                    <thead class="bg-gray-100">
-                        <tr>
-                            <th class="border p-2">Drug</th>
-                            <th class="border p-2">Category</th>
-                            <th class="border p-2">Stock</th>
-                            <th class="border p-2">Expiry</th>
-                            <th class="border p-2">Status</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr class="hover:bg-gray-50">
-                            <td class="border p-2">Paracetamol</td>
-                            <td class="border p-2">Pain Relief</td>
-                            <td class="border p-2">200</td>
-                            <td class="border p-2">2025-10-10</td>
-                            <td class="border p-2 text-green-600 font-medium">In Stock</td>
-                        </tr>
-                        <tr class="hover:bg-gray-50">
-                            <td class="border p-2">Ibuprofen</td>
-                            <td class="border p-2">Anti-inflammatory</td>
-                            <td class="border p-2">10</td>
-                            <td class="border p-2">2025-09-20</td>
-                            <td class="border p-2 text-yellow-600 font-medium">Low Stock</td>
-                        </tr>
-                        <tr class="hover:bg-gray-50">
-                            <td class="border p-2">Amoxicillin</td>
-                            <td class="border p-2">Antibiotic</td>
-                            <td class="border p-2">0</td>
-                            <td class="border p-2">2024-12-01</td>
-                            <td class="border p-2 text-red-600 font-medium">Expired</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </section>
+        <section class="bg-white p-6 rounded shadow">
+            <h2 class="text-xl font-semibold mb-4">Inventory Report</h2>
+            <table class="w-full border-collapse border border-gray-200">
+                <thead class="bg-gray-100">
+                    <tr>
+                        <th class="border p-2">Drug</th>
+                        <th class="border p-2">Category</th>
+                        <th class="border p-2">Stock</th>
+                        <th class="border p-2">Expiry</th>
+                        <th class="border p-2">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($drugs as $drug)
+
+                    <tr class="hover:bg-gray-50">
+                        <td class="border p-2">{{ $drug->drug_name}}</td>
+                        <td class="border p-2">{{ $drug->category }}</td>
+                        <td class="border p-2">{{ $drug->stock_quantity }}</td>
+                        <td class="border p-2">{{ $drug->expiry_date }}</td>
+                        <td class="border p-2 text-yellow-600 font-medium">
+                            {{ $drug->stock_quantity < 10 ? 'low' : 'high' }}
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </section>
 
 
-            <section class="bg-white p-6 rounded shadow">
-                <h2 class="text-xl font-semibold mb-4">Stock vs Expiry Trends</h2>
-                <canvas id="trendChart"></canvas>
-            </section>
+        <section class="bg-white p-6 rounded shadow">
+            <h2 class="text-xl font-semibold mb-4">Stock vs Expiry Trends</h2>
+            <canvas id="trendChart"></canvas>
+        </section>
     </main>
 
 
@@ -147,6 +138,212 @@
             }
         });
     </script>
+
+    <script>
+        let trendChart;
+
+        function qs() {
+            const from = document.getElementById('from')?.value || '';
+            const to = document.getElementById('to')?.value || '';
+            const category_id = document.getElementById('category')?.value || '';
+            const p = new URLSearchParams();
+            if (from) p.set('from', from);
+            if (to) p.set('to', to);
+            if (category_id) p.set('category_id', category_id);
+            return p.toString();
+        }
+
+        async function loadCategories() {
+            const res = await fetch('/api/reports/categories');
+            const opts = await res.json();
+            const sel = document.getElementById('category');
+            sel.innerHTML = `<option value="">All Categories</option>` +
+                opts.map(o => `<option value="${o.id}">${o.name}</option>`).join('');
+        }
+
+        async function loadCards() {
+            const res = await fetch('/api/reports/cards?' + qs());
+            const c = await res.json();
+            document.getElementById('r-total').textContent = c.total_stock ?? 0;
+            document.getElementById('r-low').textContent = c.low_stock ?? 0;
+            document.getElementById('r-exp').textContent = c.expired_items ?? 0;
+            document.getElementById('r-value').textContent = '₵' + Number(c.stock_value || 0).toLocaleString();
+        }
+
+        async function loadInventory() {
+            const res = await fetch('/api/reports/inventory?' + qs());
+            const rows = await res.json();
+            const tb = document.getElementById('inventory-body');
+            tb.innerHTML = rows.map(r => `
+    <tr class="hover:bg-gray-50">
+      <td class="border p-2">${r.drug}</td>
+      <td class="border p-2">${r.category}</td>
+      <td class="border p-2">${r.stock}</td>
+      <td class="border p-2">${r.expiry}</td>
+      <td class="border p-2 ${r.status==='Expired'?'text-red-600':r.status==='Low Stock'?'text-yellow-600':'text-green-600'} font-medium">${r.status}</td>
+    </tr>
+  `).join('');
+        }
+
+        async function loadTrends() {
+            const res = await fetch('/api/reports/trends?' + qs());
+            const d = await res.json();
+            const ctx = document.getElementById('trendChart').getContext('2d');
+            if (trendChart) trendChart.destroy();
+            trendChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: d.labels,
+                    datasets: [{
+                            label: 'Stock Levels',
+                            data: d.stock,
+                            backgroundColor: '#3b82f6'
+                        },
+                        {
+                            label: 'Near Expiry (≤30d)',
+                            data: d.nearEx,
+                            backgroundColor: '#ef4444'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        async function refresh() {
+            await Promise.all([loadCards(), loadInventory(), loadTrends()]);
+        }
+
+        document.getElementById('filter-form')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            refresh();
+        });
+
+        // Export buttons (open new tab with current filters)
+        document.querySelector('button.bg-blue-600')?.addEventListener('click', () => {
+            window.open('/reports/export/pdf?' + qs(), '_blank');
+        });
+        document.querySelector('button.bg-green-600')?.addEventListener('click', () => {
+            window.open('/reports/export/xlsx?' + qs(), '_blank');
+        });
+        document.querySelector('button.bg-gray-600')?.addEventListener('click', () => {
+            window.open('/reports/export/csv?' + qs(), '_blank');
+        });
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            await loadCategories(); // fill dropdown
+            await refresh(); // initial data
+        });
+    </script>
+    <script>
+        const GHC = v => '₵' + Number(v).toLocaleString(undefined, {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+        // Cards
+        fetch('/api/dashboard/cards').then(r => r.json()).then(c => {
+            document.getElementById('card-total-medicines').textContent = c.total_medicines;
+            document.getElementById('card-stock-value').textContent = GHC(c.stock_value);
+            document.getElementById('card-expiring').textContent = c.expiring_soon;
+            document.getElementById('card-oos').textContent = c.out_of_stock;
+        });
+
+        // Stock Overview
+        fetch('/api/dashboard/stock-overview').then(r => r.json()).then(d => {
+            new Chart(document.getElementById('stockChart'), {
+                type: 'bar',
+                data: {
+                    labels: d.labels,
+                    datasets: [{
+                        label: 'Stock Quantity',
+                        data: d.data
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        });
+
+        // Category Distribution
+        fetch('/api/dashboard/category-distribution').then(r => r.json()).then(d => {
+            new Chart(document.getElementById('categoryChart'), {
+                type: 'pie',
+                data: {
+                    labels: d.labels,
+                    datasets: [{
+                        data: d.data
+                    }]
+                }
+            });
+        });
+
+        // Sales Overview
+        fetch('/api/dashboard/sales-overview').then(r => r.json()).then(d => {
+            new Chart(document.getElementById('salesChart'), {
+                type: 'line',
+                data: {
+                    labels: d.labels,
+                    datasets: [{
+                        label: 'Sales (₵)',
+                        data: d.data,
+                        fill: false
+                    }]
+                }
+            });
+        });
+
+        // Purchases Overview
+        fetch('/api/dashboard/purchases-overview').then(r => r.json()).then(d => {
+            new Chart(document.getElementById('purchaseChart'), {
+                type: 'line',
+                data: {
+                    labels: d.labels,
+                    datasets: [{
+                        label: 'Purchases (₵)',
+                        data: d.data,
+                        fill: false
+                    }]
+                }
+            });
+        });
+
+        // Top-selling table
+        fetch('/api/dashboard/top-products').then(r => r.json()).then(rows => {
+            const tb = document.getElementById('top-products-body');
+            tb.innerHTML = rows.map(r => `
+          <tr>
+            <td class="border p-2">${r.drug}</td>
+            <td class="border p-2">${r.category}</td>
+            <td class="border p-2">${r.sold}</td>
+          </tr>`).join('');
+        });
+
+        // Notifications
+        fetch('/api/dashboard/notifications').then(r => r.json()).then(n => {
+            const el = document.getElementById('notifications');
+            el.innerHTML = `
+          <li class="p-2 bg-yellow-50 border-l-4 border-yellow-400">⚠️ ${n.low_stock} products are running low</li>
+          <li class="p-2 bg-red-50 border-l-4 border-red-400">❌ ${n.out_of_stock} products are out of stock</li>
+          <li class="p-2 bg-blue-50 border-l-4 border-blue-400">📦 ${n.pending_deliveries} pending supplier delivery(ies)</li>
+          <li class="p-2 bg-green-50 border-l-4 border-green-400">✅ Last backup ${n.backup_ok ? 'completed successfully' : 'needs attention'}</li>
+        `;
+        });
+    </script>
+
 </body>
 
 </html>

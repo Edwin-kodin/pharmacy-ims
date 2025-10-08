@@ -16,8 +16,8 @@
         <nav class="flex-1 px-5 py-6 space-y-3">
             <a href="/dashboard" class="block py-2 px-3 rounded hover:bg-blue-600">Dashboard</a>
             <a href="/inventory" class="block py-2 px-3 rounded hover:bg-blue-600">Inventory</a>
-            <a href="/reports" class="block py-2 px-3 rounded bg-blue-600 font">Reports</a>
-            <a href="/settings" class="block py-2 px-3 rounded hover:bg-blue-600-semibold">Settings</a>
+            <a href="/reports" class="block py-2 px-3 rounded hover:bg-blue-600 font">Reports</a>
+            <a href="/settings" class="block py-2 px-3 rounded hover:bg-blue-600 font">Settings</a>
         </nav>
         <a href="/" class="m-4 py-2 px-4 bg-red-500 text-center rounded hover:bg-red-600">Logout</a>
     </aside>

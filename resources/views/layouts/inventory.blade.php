@@ -57,26 +57,33 @@
                 </thead>
                 <tbody>
                     <!-- Example Row -->
-                    <tr>
-                        <td class="border p-2">1</td>
-                        <td class="border p-2">Paracetamol</td>
-                        <td class="border p-2">Pain Relief</td>
-                        <td class="border p-2">Ernest Chemists</td>
-                        <td class="border p-2">B123</td>
-                        <td class="border p-2">2024-05-01</td>
-                        <td class="border p-2">2026-05-01</td>
-                        <td class="border p-2">200</td>
-                        <td class="border p-2">₵3.00</td>
-                        <td class="border p-2">₵5.00</td>
-                        <td class="border p-2">
-                            <span class="px-2 py-1 text-xs bg-green-100 text-green-700 rounded">In Stock</span>
-                        </td>
-                        <td class="border p-2 text-center space-x-2">
-                            <button class="text-blue-600 hover:underline"><i class="fa fa-pen"></i></button>
-                            <button class="text-red-600 hover:underline"><i class="fa fa-trash"></i></button>
-                            <button class="text-yellow-600 hover:underline"><i class="fa fa-box"></i></button>
-                        </td>
-                    </tr>
+                    @foreach($drugs as $drug)
+                    <php?
+                        echo $drug;>
+                        </php>
+
+                        <tr>
+                            <td class="border p-2">{{ $drug->id }}</td>
+                            <td class="border p-2">{{$drug->drug_name }}</td>
+                            <td class="border p-2">{{$drug->category}}</td>
+                            <td class="border p-2">{{$drug->supplier }}</td>
+                            <td class="border p-2">{{$drug->batch_no}}</td>
+                            <td class="border p-2">{{$drug->manufacturing_date}}</td>
+                            <td class="border p-2">{{$drug->expiry_date}}</td>
+                            <td class="border p-2">{{$drug->stock_quantity}}</td>
+                            <td class="border p-2">{{$drug->cost_price}}</td>
+                            <td class="border p-2">{{$drug->selling_price}}</td>
+
+                            <td class="border p-2">
+                                <span class="px-2 py-1 text-xs bg-green-100 text-green-700 rounded">In Stock</span>
+                            </td>
+                            <td class="border p-2 text-center space-x-2">
+                                <button class="text-blue-600 hover:underline"><i class="fa fa-pen"></i></button>
+                                <button class="text-red-600 hover:underline"><i class="fa fa-trash"></i></button>
+
+                            </td>
+                        </tr>
+                        @endforeach
                 </tbody>
             </table>
         </section>
@@ -100,20 +107,23 @@
         class="hiddens fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
         <div class="bg-white rounded-lg w-1/2 p-6">
             <h2 class="text-xl font-bold mb-4">Add New Drug</h2>
-            <form class="space-y-3">
-                <input type="text" placeholder="Drug Name" class="w-full border p-2 rounded">
-                <input type="text" placeholder="Category" class="w-full border p-2 rounded">
-                <input type="text" placeholder="Supplier" class="w-full border p-2 rounded">
-                <input type="text" placeholder="Batch No." class="w-full border p-2 rounded">
+            <form action="{{ route('store-drug') }}" method="post" class="space-y-3">
+                @csrf
+
+                <input name="drug_name" type="text" placeholder="Drug Name" class="w-full border p-2 rounded">
+                <input name="category" type="text" placeholder="Category" class="w-full border p-2 rounded">
+
+                <input name="supplier" type="text" placeholder="Supplier" class="w-full border p-2 rounded">
+                <input name="batch_no" type="text" placeholder="Batch No." class="w-full border p-2 rounded">
                 <div class="grid grid-cols-2 gap-3">
-                    <input type="date" class="border p-2 rounded">
-                    <input type="date" class="border p-2 rounded">
+                    <input name="manufacturing_date" type="date" class="border p-2 rounded">
+                    <input name="expiry_date" type="date" class="border p-2 rounded">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
-                    <input type="number" placeholder="Cost Price (₵)" class="border p-2 rounded">
-                    <input type="number" placeholder="Selling Price (₵)" class="border p-2 rounded">
+                    <input name="cost_price" type="number" placeholder="Cost Price (₵)" class="border p-2 rounded">
+                    <input name="selling_price" type="number" placeholder="Selling Price (₵)" class="border p-2 rounded">
                 </div>
-                <input type="number" placeholder="Stock Quantity" class="w-full border p-2 rounded">
+                <input name="stock_quantity" type="number" placeholder="Stock Quantity" class="w-full border p-2 rounded">
                 <div class="flex justify-end space-x-2">
                     <button type="button" onclick="document.getElementById('addProductModal').classList.add('hidden')"
                         class="bg-gray-300 px-4 py-2 rounded">Cancel</button>
