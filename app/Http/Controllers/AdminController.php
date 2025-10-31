@@ -151,9 +151,28 @@ class AdminController extends Controller
             'role'     => $request->role,
         ]);
 
+
+
         return redirect()->route('admin.users')->with('success', 'User added successfully!');
     }
 
+    public function editUserView($id)
+    {
+        $user = User::find($id);
+        return view('layouts.admin-edituser', compact('user'));
+    }
+
+    public function editUserStore(Request $request)
+    {
+
+        $user = User::find($request->userId);
+        $user->name = $request->name;
+        $user->email = $request->email;
+        $user->role = $request->role;
+        $user->save();
+
+        return redirect()->route('admin.users')->with('success', 'User updated successfully!');
+    }
     // GET admin/inventory
     public function inventory()
     {
@@ -161,7 +180,37 @@ class AdminController extends Controller
         $drugs = Drug::all();
         return view('layouts.admin-inventory', ['drugs' => $drugs]);
     }
+    //post admin/inventoty
+    public function storeInventory(Request $request)
 
+    {
+        if ($r = $this->guard()) return $r;
+
+        $request->validate([
+            'drug_name'          => ['required', 'string', 'max:255'],
+            'category'           => ['required', 'string', 'max:255'],
+            'supplier'           => ['required', 'string', 'max:255'],
+            'manufacturing_date' => ['required', 'date'],
+            'expiry_date'        => ['required', 'date', 'after:manufacturing_date'],
+            'cost_price'         => ['required', 'numeric', 'min:0'],
+            'selling_price'      => ['required', 'numeric', 'gte:cost_price'],
+            'stock_quantity'     => ['required', 'integer', 'min:0'],
+        ]);
+        Drug::insert([
+            'drug_name'          => $request->drug_name,
+            'category'           => $request->category,
+            'supplier'           => $request->supplier,
+            'manufacturing_date' => $request->manufactoring_date,
+            'expiry_date'        => $request->expiry_date,
+            'cost_price'         => $request->cost_price,
+            'selling_price'      => $request->selling_price,
+            'stock_quantity'     => $request->stock_quantity,
+
+        ]);
+
+
+        return redirect('/admin/inventory')->with('success', 'drug created successfully');
+    }
     // GET admin/sales
     public function sales()
     {
@@ -243,6 +292,15 @@ class AdminController extends Controller
         $user->delete();
 
         return redirect()->route('admin.users')->with('success', 'User deleted successfully!');
+    }
+    public function destroyInventory($id)
+    {
+        if ($r = $this->guard()) return $r;
+
+        $user = User::findOrFail($id);
+        $user->delete();
+
+        return redirect()->route('admin.inventory')->with('success', 'User deleted successfully!');
     }
 
     // GET admin/reports

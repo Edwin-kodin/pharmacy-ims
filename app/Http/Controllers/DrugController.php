@@ -28,4 +28,14 @@ class DrugController extends Controller
         $durgs = Drug::all();
         return view('layouts.inventory', ['drugs' => $durgs]);
     }
+
+    public function destroycontent($id)
+    {
+
+
+        $user = Drug::findOrFail($id);
+        $user->delete();
+
+        return redirect()->route('public.inventory')->with('success', 'drug deleted successfully!');
+    }
 }

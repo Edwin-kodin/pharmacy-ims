@@ -5,6 +5,7 @@ use App\Http\Controllers\PublicController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\DrugController;
 use App\Http\Controllers\ReportExportController;
+use App\Models\Drug;
 
 /*
 |--------------------------------------------------------------------------
@@ -20,6 +21,7 @@ Route::post('/logout',     [PublicController::class, 'logout'])->name('public.lo
 
 // Public pages reachable after demo login
 Route::get('/inventory',   [DrugController::class, 'getDrugView'])->name('public.inventory');
+Route::get('/inventory/drug/{id}',        [DrugController::class, 'destroycontent'])->name('public.destroy');
 Route::get('/reports',   [PublicController::class, 'getReportView']);
 Route::view('/settings',   'layouts.settings')->name('public.settings');
 
@@ -39,8 +41,12 @@ Route::prefix('admin')->group(function () {
     Route::get('/users',        [AdminController::class, 'users'])->name('admin.users');
     Route::post('/users/store', [AdminController::class, 'storeUser'])->name('admin.users.store');
     Route::get('/admin/users/{id}',        [AdminController::class, 'destroyUser'])->name('admin.users.destroy');
+    Route::get('/users/edit/{id}',        [AdminController::class, 'editUserView'])->name('admin.users.edit');
+    Route::post('/users/edit/store',        [AdminController::class, 'editUserStore'])->name('admin.users.edit.store');
 
     Route::get('/inventory',    [AdminController::class, 'inventory'])->name('admin.inventory');
+    Route::post('/inventory',    [AdminController::class, 'storeInventory'])->name('admin.inventory.store');
+    Route::get('/admin/inventory/{id}',        [AdminController::class, 'destroyInventory'])->name('admin.inventory.destroy');
     Route::get('/sales',        [AdminController::class, 'sales'])->name('admin.sales');
     Route::get('/reports',      [AdminController::class, 'reports'])->name('admin.reports');
 
